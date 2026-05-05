@@ -93,7 +93,6 @@ export async function getBooking(id) {
     return parseResponse(res);
 }
 
-// FIX 4: fetch only the logged-in user's own bookings
 export async function fetchMyBookings() {
     const res = await fetch(`${BASE}/bookings/my`, {
         headers: getAuthHeaders(),

@@ -11,6 +11,8 @@ export default function PasswordInput({
   onBlur,
   icon,
   disabled = false,
+  maxLength,
+  minLength,
 }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-md)", fontFamily: "var(--font-family-primary)" }}>
@@ -47,6 +49,8 @@ export default function PasswordInput({
           onFocus={onFocus}
           onBlur={onBlur}
           disabled={disabled}
+          maxLength={maxLength}
+          minLength={minLength}
           style={{
             width: "100%",
             padding: icon ? "var(--spacing-lg) 48px var(--spacing-lg) 44px" : "var(--spacing-lg) 48px var(--spacing-lg) var(--spacing-lg)",

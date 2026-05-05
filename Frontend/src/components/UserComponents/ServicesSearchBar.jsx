@@ -42,7 +42,7 @@ export default function ServicesSearchBar({
           marginBottom: 16,
         }}
       >
-        {/* search icon removed; input placeholder indicates purpose */}
+        {/* Search Placeholder */}
         <input
           type="text"
           placeholder="Search services"

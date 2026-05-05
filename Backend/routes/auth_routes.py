@@ -1,3 +1,5 @@
+import re
+
 from flask import Blueprint, request, jsonify
 from flask_bcrypt import Bcrypt
 from flask_jwt_extended import create_access_token
@@ -5,6 +7,11 @@ from models.user_model import create_user, find_user_by_email
 
 auth_bp = Blueprint("auth", __name__)
 bcrypt = Bcrypt()
+
+EMAIL_PATTERN = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+PHONE_PATTERN = re.compile(r"^\d{11}$")
+MIN_PASSWORD_LENGTH = 8
+MAX_PASSWORD_LENGTH = 128
 
 # USER REGISTRATION
 @auth_bp.route("/register", methods=["POST"])
@@ -14,13 +21,22 @@ def register():
     if not data:
         return jsonify({"message": "No data received"}), 400
 
-    email = data.get("email")
-    name = data.get("name")
+    email = (data.get("email") or "").strip()
+    name = (data.get("name") or "").strip()
     password = data.get("password")
-    number = data.get("number")
+    number = str(data.get("number") or "").strip()
 
-    if not email or not password or not name:
+    if not email or not password or not name or not number:
         return jsonify({"message": "Missing required fields"}), 400
+
+    if not EMAIL_PATTERN.match(email):
+        return jsonify({"message": "Please enter a valid email address"}), 400
+
+    if not PHONE_PATTERN.match(number):
+        return jsonify({"message": "Contact number must be exactly 11 digits"}), 400
+
+    if len(password) < MIN_PASSWORD_LENGTH or len(password) > MAX_PASSWORD_LENGTH:
+        return jsonify({"message": "Password must be between 8 and 128 characters"}), 400
 
     existing_user = find_user_by_email(email)
     if existing_user:

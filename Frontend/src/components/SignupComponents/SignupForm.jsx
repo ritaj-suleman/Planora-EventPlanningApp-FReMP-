@@ -7,6 +7,11 @@ import FormInput from "../LoginComponents/FormInput";
 import PasswordInput from "../LoginComponents/PasswordInput";
 import "../../styles/UserStyles.css";
 
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phonePattern = /^\d{11}$/;
+const minPasswordLength = 8;
+const maxPasswordLength = 128;
+
 export default function SignupForm() {
 // ... existing state ...
   const [name, setName] = useState("");
@@ -29,16 +34,28 @@ export default function SignupForm() {
       alert('You must agree to the terms and conditions.');
       return;
     }
+    if (!name || !email || !phone || !password) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    if (!emailPattern.test(email.trim())) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+    if (!phonePattern.test(phone)) {
+      alert('Contact number must be exactly 11 digits.');
+      return;
+    }
+    if (password.length < minPasswordLength || password.length > maxPasswordLength) {
+      alert('Password must be between 8 and 128 characters.');
+      return;
+    }
     if (password !== confirmPassword) {
       alert('Passwords do not match.');
       return;
     }
-    if (!name || !email || !password) {
-      alert('Please fill in all required fields.');
-      return;
-    }
     try {
-      const data = await registerUser(name, email, phone, password);
+      const data = await registerUser(name.trim(), email.trim(), phone, password);
       if (data.message === 'User registered successfully') {
         alert('Account created successfully! Please sign in.');
         navigate('/login');
@@ -93,6 +110,7 @@ export default function SignupForm() {
           icon={<Mail size={18} />}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
           onFocus={focusStyle}
           onBlur={blurStyle}
         />
@@ -102,7 +120,10 @@ export default function SignupForm() {
           placeholder="+1 (555) 000-0000"
           icon={<Phone size={18} />}
           value={phone}
-          onChange={(e) => setPhone(e.target.value)}
+          onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 11))}
+          inputMode="numeric"
+          maxLength={11}
+          pattern="\d{11}"
           onFocus={focusStyle}
           onBlur={blurStyle}
         />
@@ -112,6 +133,8 @@ export default function SignupForm() {
           placeholder="Create a password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          minLength={minPasswordLength}
+          maxLength={maxPasswordLength}
           showPassword={showPassword}
           setShowPassword={setShowPassword}
           onFocus={focusStyle}
@@ -123,6 +146,8 @@ export default function SignupForm() {
           placeholder="Confirm your password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
+          minLength={minPasswordLength}
+          maxLength={maxPasswordLength}
           showPassword={showPassword}
           setShowPassword={setShowPassword}
           onFocus={focusStyle}

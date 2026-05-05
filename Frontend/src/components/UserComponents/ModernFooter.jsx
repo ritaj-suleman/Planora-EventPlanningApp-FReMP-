@@ -10,9 +10,9 @@ export default function Footer() {
         {/* Header Section */}
         <div className="footer-header">
           <div className="footer-logo-section">
-            <img 
-              src="/planora-logo.svg" 
-              alt="Planora" 
+            <img
+              src="/planora-logo.svg"
+              alt="Planora"
               className="footer-logo"
             />
             <div>
@@ -81,11 +81,11 @@ export default function Footer() {
               </p>
               <p className="footer-contact-item">
                 <span className="contact-icon"><Phone size={16} /></span>
-                +1 (555) 123-4567
+                +92 300 1234567
               </p>
               <p className="footer-contact-item">
                 <span className="contact-icon"><MapPin size={16} /></span>
-                New York, USA
+                Islamabad, Pakistan
               </p>
             </div>
           </div>

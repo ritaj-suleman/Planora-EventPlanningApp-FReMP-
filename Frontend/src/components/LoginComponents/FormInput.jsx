@@ -8,6 +8,10 @@ export default function FormInput({
   onBlur,
   icon,
   disabled = false,
+  maxLength,
+  minLength,
+  pattern,
+  inputMode,
 }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-md)", fontFamily: "var(--font-family-primary)" }}>
@@ -42,6 +46,10 @@ export default function FormInput({
           onFocus={onFocus}
           onBlur={onBlur}
           disabled={disabled}
+          maxLength={maxLength}
+          minLength={minLength}
+          pattern={pattern}
+          inputMode={inputMode}
           style={{
             width: "100%",
             padding: icon ? "var(--spacing-lg) var(--spacing-lg) var(--spacing-lg) 44px" : "var(--spacing-lg) var(--spacing-lg)",
